@@ -67,7 +67,7 @@ git commit -m 'Add cardscope, a read-only NFC certificate viewer' -m 'Co-Authore
 ```
 
 ```bash
-gh repo create cardscope --private --source=. --remote=origin
+gh repo create cardscope --public --source=. --remote=origin
 ```
 
 Create the signing key. It asks for a password (at least 6 characters); keep the password and a copy of the
@@ -99,7 +99,7 @@ gh run watch
 
 The APK is a **Release asset** (not a workflow artifact, which arrives zipped and expires).
 
-1. On the phone, open the repository's Releases page in the browser and sign in to GitHub.
+1. On the phone, open <https://github.com/ChihChengLiang/cardscope/releases> in the browser. No sign-in is needed.
 2. Download `cardscope-<number>.apk` from the newest release.
 3. Open it. Android asks to allow installing apps from this browser: allow it, install, then turn that off again.
 4. Turn NFC on, open cardscope, hold the card flat against the back of the phone and move it slowly until it reads.

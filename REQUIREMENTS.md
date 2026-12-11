@@ -105,7 +105,7 @@ Taiwan citizen certificate (MOICA 自然人憑證), second generation.
 
 ## Assumed in the first version
 
-- Name "cardscope", a folder and a private repository of its own.
+- Name "cardscope", a folder and a public repository of its own.
 - Interface in English.
 - Android 10 (API 29) or later.
 
