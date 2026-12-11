@@ -21,7 +21,7 @@ class CertificateTest {
     @Test
     fun offsetsAndLengthsMatchOpensslAsn1parse() {
         val line = Regex("""^\s*(\d+):d=(\d+)\s+hl=(\d+) l=\s*(\d+) (cons|prim):.*$""")
-        for (name in listOf("signing", "encryption")) {
+        for (name in listOf("signing", "encryption", "ca")) {
             val expected = resource("$name.asn1parse.txt").decodeToString().trim().lines().map {
                 line.matchEntire(it)!!.groupValues.drop(1)
             }

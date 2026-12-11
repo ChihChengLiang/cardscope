@@ -26,6 +26,8 @@ import cardscope.cert.CertificateFile
 import cardscope.cert.Element
 import cardscope.cert.circuitTable
 import cardscope.cert.compare
+import cardscope.cert.fixtureTemplate
+import cardscope.cert.hiddenExtensions
 import cardscope.cert.line
 import cardscope.cert.maskedReport
 import cardscope.nfc.TappedTag
@@ -43,6 +45,7 @@ class CertificateFeature(private val host: Host) : Feature {
         }
         class Detail(val certificate: Certificate, val element: Element) : Screen
         class Plain(val title: String, val text: String) : Screen
+        class Template(val certificate: Certificate) : Screen
     }
 
     override val title = "Certificates"
@@ -132,6 +135,7 @@ class CertificateFeature(private val host: Host) : Feature {
                 is Screen.Tree -> treeView(screen)
                 is Screen.Detail -> detailView(screen)
                 is Screen.Plain -> plainView(screen)
+                is Screen.Template -> templateView(screen)
             },
         )
     }
@@ -185,6 +189,7 @@ class CertificateFeature(private val host: Host) : Feature {
         bar.addView(button("Copy report") { copy(certificate.maskedReport()) })
         bar.addView(button("Save report") { save("cardscope-report.txt", "text/plain", certificate.maskedReport().toByteArray()) })
         bar.addView(button("Export DER") { exportDer(certificate) })
+        bar.addView(button("Export fixture template") { open(Screen.Template(certificate)) })
         return column().apply {
             addView(HorizontalScrollView(context).apply { addView(bar) })
             addView(list, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
@@ -206,6 +211,32 @@ class CertificateFeature(private val host: Host) : Feature {
         column.addView(text(screen.title))
         column.addView(button("Copy") { copy(screen.text) })
         column.addView(HorizontalScrollView(context).apply { addView(mono(screen.text)) })
+        return ScrollView(context).apply { addView(column) }
+    }
+
+    /** The template is shown in full, with what it left out, before it can be saved. */
+    private fun templateView(screen: Screen.Template): View {
+        val template = screen.certificate.fixtureTemplate()
+        val column = column()
+        column.addView(
+            text(
+                "Fixture template. Read it before saving: it holds no hidden value, but it does show the issuer, " +
+                    "and the lengths and kinds of characters of what is hidden (for example how long your name is). " +
+                    "Do not commit a template of a real card to the cardscope repository.",
+            ),
+        )
+        val hidden = screen.certificate.hiddenExtensions()
+        if (screen.certificate.isX509) {
+            column.addView(
+                text(
+                    "Hidden, though a fixture may need it:\n\nversion (not an extension): not on the list of what is copied. " +
+                        "A fixture needs it, and it is the same for every version 3 certificate." +
+                        hidden.joinToString("") { (name, note) -> "\n\n$name: $note" },
+                ),
+            )
+        }
+        column.addView(button("Save template") { save("cardscope-fixture-template.json", "application/json", template.toByteArray()) })
+        column.addView(HorizontalScrollView(context).apply { addView(mono(template)) })
         return ScrollView(context).apply { addView(column) }
     }
 

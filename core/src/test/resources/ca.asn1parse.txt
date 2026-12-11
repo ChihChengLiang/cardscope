@@ -1,0 +1,71 @@
+    0:d=0  hl=4 l=1018 cons: SEQUENCE          
+    4:d=1  hl=4 l= 738 cons:  SEQUENCE          
+    8:d=2  hl=2 l=   3 cons:   cont [ 0 ]        
+   10:d=3  hl=2 l=   1 prim:    INTEGER           :02
+   13:d=2  hl=2 l=  20 prim:   INTEGER           :752488CC81EA16C4E7B6AD99E0431EEDB2B986A8
+   35:d=2  hl=2 l=  13 cons:   SEQUENCE          
+   37:d=3  hl=2 l=   9 prim:    OBJECT            :sha256WithRSAEncryption
+   48:d=3  hl=2 l=   0 prim:    NULL              
+   50:d=2  hl=2 l=  58 cons:   SEQUENCE          
+   52:d=3  hl=2 l=  11 cons:    SET               
+   54:d=4  hl=2 l=   9 cons:     SEQUENCE          
+   56:d=5  hl=2 l=   3 prim:      OBJECT            :countryName
+   61:d=5  hl=2 l=   2 prim:      PRINTABLESTRING   :TW
+   65:d=3  hl=2 l=  21 cons:    SET               
+   67:d=4  hl=2 l=  19 cons:     SEQUENCE          
+   69:d=5  hl=2 l=   3 prim:      OBJECT            :organizationName
+   74:d=5  hl=2 l=  12 prim:      UTF8STRING        :Fake Test CA
+   88:d=3  hl=2 l=  20 cons:    SET               
+   90:d=4  hl=2 l=  18 cons:     SEQUENCE          
+   92:d=5  hl=2 l=   3 prim:      OBJECT            :commonName
+   97:d=5  hl=2 l=  11 prim:      UTF8STRING        :假的 CA 7
+  110:d=2  hl=2 l=  30 cons:   SEQUENCE          
+  112:d=3  hl=2 l=  13 prim:    UTCTIME           :261211103011Z
+  127:d=3  hl=2 l=  13 prim:    UTCTIME           :361208103011Z
+  142:d=2  hl=2 l=  58 cons:   SEQUENCE          
+  144:d=3  hl=2 l=  11 cons:    SET               
+  146:d=4  hl=2 l=   9 cons:     SEQUENCE          
+  148:d=5  hl=2 l=   3 prim:      OBJECT            :countryName
+  153:d=5  hl=2 l=   2 prim:      PRINTABLESTRING   :TW
+  157:d=3  hl=2 l=  21 cons:    SET               
+  159:d=4  hl=2 l=  19 cons:     SEQUENCE          
+  161:d=5  hl=2 l=   3 prim:      OBJECT            :organizationName
+  166:d=5  hl=2 l=  12 prim:      UTF8STRING        :Fake Test CA
+  180:d=3  hl=2 l=  20 cons:    SET               
+  182:d=4  hl=2 l=  18 cons:     SEQUENCE          
+  184:d=5  hl=2 l=   3 prim:      OBJECT            :commonName
+  189:d=5  hl=2 l=  11 prim:      UTF8STRING        :假的 CA 7
+  202:d=2  hl=4 l= 290 cons:   SEQUENCE          
+  206:d=3  hl=2 l=  13 cons:    SEQUENCE          
+  208:d=4  hl=2 l=   9 prim:     OBJECT            :rsaEncryption
+  219:d=4  hl=2 l=   0 prim:     NULL              
+  221:d=3  hl=4 l= 271 prim:    BIT STRING        
+  496:d=2  hl=3 l= 247 cons:   cont [ 3 ]        
+  499:d=3  hl=3 l= 244 cons:    SEQUENCE          
+  502:d=4  hl=2 l=  18 cons:     SEQUENCE          
+  504:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Basic Constraints
+  509:d=5  hl=2 l=   1 prim:      BOOLEAN           :255
+  512:d=5  hl=2 l=   8 prim:      OCTET STRING      [HEX DUMP]:30060101FF020102
+  522:d=4  hl=2 l=  14 cons:     SEQUENCE          
+  524:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Key Usage
+  529:d=5  hl=2 l=   1 prim:      BOOLEAN           :255
+  532:d=5  hl=2 l=   4 prim:      OCTET STRING      [HEX DUMP]:03020106
+  538:d=4  hl=2 l=  29 cons:     SEQUENCE          
+  540:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Extended Key Usage
+  545:d=5  hl=2 l=  22 prim:      OCTET STRING      [HEX DUMP]:301406082B0601050507030206082B06010505070304
+  569:d=4  hl=2 l=  29 cons:     SEQUENCE          
+  571:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Subject Key Identifier
+  576:d=5  hl=2 l=  22 prim:      OCTET STRING      [HEX DUMP]:041489EF2DD1F436F1051710216C64697FFF42B56A10
+  600:d=4  hl=2 l=  55 cons:     SEQUENCE          
+  602:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 CRL Distribution Points
+  607:d=5  hl=2 l=  48 prim:      OCTET STRING      [HEX DUMP]:302E302CA02AA0288626687474703A2F2F63726C2E6578616D706C652E696E76616C69642F6D6164652D75702E63726C
+  657:d=4  hl=2 l=  34 cons:     SEQUENCE          
+  659:d=5  hl=2 l=   3 prim:      OBJECT            :X509v3 Subject Alternative Name
+  664:d=5  hl=2 l=  27 prim:      OCTET STRING      [HEX DUMP]:301981176D6164652D7570406578616D706C652E696E76616C6964
+  693:d=4  hl=2 l=  51 cons:     SEQUENCE          
+  695:d=5  hl=2 l=   9 prim:      OBJECT            :1.3.6.1.4.1.99999.2
+  706:d=5  hl=2 l=  38 prim:      OCTET STRING      [HEX DUMP]:3024A0050203067932041B301906035504030C12E78E8BE5B08FE6988E2031322061622DC3A9
+  746:d=1  hl=2 l=  13 cons:  SEQUENCE          
+  748:d=2  hl=2 l=   9 prim:   OBJECT            :sha256WithRSAEncryption
+  759:d=2  hl=2 l=   0 prim:   NULL              
+  761:d=1  hl=4 l= 257 prim:  BIT STRING        

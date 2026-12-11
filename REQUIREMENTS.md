@@ -68,6 +68,17 @@ Taiwan citizen certificate (MOICA 自然人憑證), second generation.
 - E1. Export a masked structure report (text or JSON) that is safe to paste into
   notes or a chat.
 - E2. Export the DER certificate, after a warning that it identifies me.
+- E3. Export a fixture template: JSON that a program can use to build a fake
+  certificate with the same shape, shown on screen before it is saved.
+  - Every element: tag, class, constructed flag, header and content length, its
+    children in order (DER wrapped in an OCTET STRING or BIT STRING included),
+    and the unused bits of a bit string.
+  - In clear: OIDs, critical flags, algorithms, issuer name, key usage, extended
+    key usage, basic constraints, public exponent, modulus size in bits.
+  - Anything else is hidden and only described: byte length, character count and
+    character classes (digits, Latin, CJK, other); for the validity, the time
+    type and the span in whole years. Nothing is assumed to be harmless.
+  - A template of a real card is never committed to this repository.
 
 ## Should
 

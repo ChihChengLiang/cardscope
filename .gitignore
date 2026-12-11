@@ -10,4 +10,6 @@ local.properties
 *.cer
 *.pem
 *-report.txt
+# A fixture template of a real card shows the shape of what is personal. Never commit one.
+*-fixture-template*.json
 !core/src/test/resources/*

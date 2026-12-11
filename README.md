@@ -4,8 +4,11 @@ A personal, read-only Android tool for looking inside what can be read over NFC.
 far shows the certificates on a card (first profile: Taiwan 自然人憑證, second generation) and in
 DER or PEM files: every ASN.1 element with its tag, lengths and offset. See REQUIREMENTS.md.
 
-**Not yet tried on a real card or phone.** The card commands are tested against a fake card only, and the
-screens have not been run on any device or emulator.
+**Tried so far:** listing the certificates of one real card on one phone. The offsets have not been compared with
+`openssl` on a real certificate, and the fixture template has not been tried on a phone.
+
+"Export fixture template" gives the shape of a certificate as JSON, for building a fake one: lengths and layout,
+with personal values described and not copied (see E3 in REQUIREMENTS.md). Do not commit one made from a real card.
 
 - No PIN, no signing, nothing written to a card. Every command passes one allowlist
   (`core/.../nfc/ReadOnlyCard.kt`).
