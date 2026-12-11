@@ -1,0 +1,13 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+*.p12
+*.jks
+*.keystore
+# Exported certificates and reports are personal data. Only the made-up test files are committed.
+*.der
+*.cer
+*.pem
+*-report.txt
+!core/src/test/resources/*

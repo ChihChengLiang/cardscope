@@ -1,0 +1,10 @@
+The MOICA card profile (the application identifier, the file identifiers and
+how the PKCS#15 certificate directory is read, in
+core/src/main/kotlin/cardscope/cards/Moica.kt and
+core/src/main/kotlin/cardscope/nfc/ReadOnlyCard.kt) is adapted from GpkiCard.kt of
+DIW MY WALLET (https://github.com/mctea01/my-Bonds-fork-android), commit
+a8696253, under the Apache License 2.0 (third_party/LICENSE-Apache-2.0).
+It was changed: only the commands that read certificates were kept.
+
+DIW MY WALLET
+Copyright 2026 LIN, CHE-CHUAN
