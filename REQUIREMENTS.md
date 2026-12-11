@@ -73,7 +73,7 @@ Taiwan citizen certificate (MOICA 自然人憑證), second generation.
   - Every element: tag, class, constructed flag, header and content length, its
     children in order (DER wrapped in an OCTET STRING or BIT STRING included),
     and the unused bits of a bit string.
-  - In clear: OIDs, critical flags, algorithms, issuer name, key usage, extended
+  - In clear: version, OIDs, critical flags, algorithms, issuer name, key usage, extended
     key usage, basic constraints, public exponent, modulus size in bits.
   - Anything else is hidden and only described: byte length, character count and
     character classes (digits, Latin, CJK, other); for the validity, the time

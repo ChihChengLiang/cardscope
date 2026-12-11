@@ -16,6 +16,7 @@ import kotlin.math.roundToInt
  * described (how long, what kinds of characters) and never copied.
  *
  *  - OIDs, wherever they are
+ *  - the version
  *  - the algorithm identifiers and the issuer's name
  *  - the critical flags
  *  - key usage, extended key usage and basic constraints
@@ -26,6 +27,7 @@ private const val TBS = "Certificate/tbsCertificate"
 private const val EXPONENT = "$TBS/subjectPublicKeyInfo/subjectPublicKey/RSAPublicKey/publicExponent"
 private const val MODULUS = "$TBS/subjectPublicKeyInfo/subjectPublicKey/RSAPublicKey/modulus"
 private const val ISSUER = "$TBS/issuer"
+private const val VERSION = "$TBS/version/INTEGER"
 private val ALGORITHMS = listOf("$TBS/signature", "Certificate/signatureAlgorithm", "$TBS/subjectPublicKeyInfo/algorithm")
 private val EXTENSION = Regex("""$TBS/extensions/list/([^/]+?)( \d+)?/(.+)""")
 
@@ -92,6 +94,7 @@ private class TemplateBuilder(private val certificate: Certificate) {
         // The viewer leaves an issuer of an unexpected shape masked, and so does this.
         if (e.path.startsWith("$ISSUER/")) return e.clear
         if (e.path == EXPONENT) return true
+        if (e.path == VERSION) return n.isUniversal(2)
         val (extension, _, field) = EXTENSION.matchEntire(e.path)?.destructured ?: return false
         if (field == "critical") return n.isUniversal(1)
         if (!field.startsWith("extnValue/")) return false
@@ -202,7 +205,7 @@ private fun Certificate.time(path: String): LocalDateTime? {
     }
 }
 
-/** The extensions the template describes but does not copy, each with what to weigh before copying it. */
+/** The extensions the template describes but does not copy, each with why. */
 fun Certificate.hiddenExtensions(): List<Pair<String, String>> =
     elements.mapNotNull { e ->
         val match = Regex("""$TBS/extensions/list/([^/]+)""").matchEntire(e.path) ?: return@mapNotNull null
@@ -213,13 +216,13 @@ fun Certificate.hiddenExtensions(): List<Pair<String, String>> =
     }
 
 private val EXTENSION_NOTES = mapOf(
-    "authorityKeyIdentifier" to "Names the issuer's key: the same for everyone with this issuer. A fixture makes its own for its fake CA.",
+    "authorityKeyIdentifier" to "Names the issuer's key. A fixture makes its own for its fake CA.",
     "subjectKeyIdentifier" to "A hash of your public key, so it identifies you. A fixture computes its own.",
-    "cRLDistributionPoints" to "Where revocation lists are. The address may be one of many partitions, which narrows down your serial number.",
-    "authorityInfoAccess" to "The issuer's public addresses. Likely the same for everyone with this issuer.",
-    "certificatePolicies" to "The issuer's policy: its OIDs are already copied; any address or text is not.",
-    "subjectAltName" to "About you, such as an email address. Keep hidden; a filler of the same length does.",
-    "subjectDirectoryAttributes" to "About you; may hold part of your ID number. Keep hidden.",
+    "cRLDistributionPoints" to "Where revocation lists are. The address could narrow down your serial number.",
+    "authorityInfoAccess" to "The issuer's addresses. A filler of the same length keeps the layout.",
+    "certificatePolicies" to "Its OIDs are copied. A filler of the same length stands for any address or text.",
+    "subjectAltName" to "About you, such as an email address.",
+    "subjectDirectoryAttributes" to "About you; may hold part of your ID number.",
 )
 
 /** Maps, lists, strings, numbers and booleans. An object without objects in it goes on one line. */

@@ -42,6 +42,7 @@ class FixtureTemplateTest {
             listOf("$tbs/signature/", "Certificate/signatureAlgorithm/", "$tbs/subjectPublicKeyInfo/algorithm/", "$tbs/issuer/")
                 .any { path.startsWith(it) } ||
             path.endsWith("/RSAPublicKey/publicExponent") ||
+            path == "$tbs/version/INTEGER" ||
             path.startsWith(list) && path.endsWith("/critical") ||
             listOf("keyUsage", "basicConstraints", "extKeyUsage").any { path.startsWith("$list/$it/extnValue/") }
     }
@@ -139,8 +140,8 @@ class FixtureTemplateTest {
     }
 
     @Test
-    fun theVersionIsNotOnTheList() {
-        assertFalse(copied(signing).any { "/version" in it })
+    fun copiesTheVersion() {
+        assertContains(copied(signing), "Certificate/tbsCertificate/version/INTEGER")
     }
 
     @Test

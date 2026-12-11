@@ -226,11 +226,10 @@ class CertificateFeature(private val host: Host) : Feature {
             ),
         )
         val hidden = screen.certificate.hiddenExtensions()
-        if (screen.certificate.isX509) {
+        if (hidden.isNotEmpty()) {
             column.addView(
                 text(
-                    "Hidden, though a fixture may need it:\n\nversion (not an extension): not on the list of what is copied. " +
-                        "A fixture needs it, and it is the same for every version 3 certificate." +
+                    "Extensions whose values are hidden (their layout is kept):" +
                         hidden.joinToString("") { (name, note) -> "\n\n$name: $note" },
                 ),
             )
