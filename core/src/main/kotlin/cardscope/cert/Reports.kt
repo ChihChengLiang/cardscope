@@ -77,3 +77,19 @@ fun compare(a: Certificate, b: Certificate): String = buildString {
         appendLine("    A ${place(x)}  B ${place(y)}  $verdict")
     }
 }
+
+/**
+ * The elements that match every word of [query], in the certificate's order; all of them for an empty query.
+ * A word is looked for in the element's path of names, its type, its number of bytes ("3 bytes") and its
+ * value. A masked value is not searched: a match would tell what it is.
+ */
+fun Certificate.search(query: String, revealed: Boolean): List<Element> {
+    // "3 bytes" is one word, and means exactly 3.
+    val bytes = Regex("""(\d+)\s*bytes?\b""", RegexOption.IGNORE_CASE)
+    val lengths = bytes.findAll(query).map { it.groupValues[1].toIntOrNull() }.toList()
+    val words = bytes.replace(query, " ").split(Regex("\\s+")).filter { it.isNotEmpty() }
+    return elements.filter { e ->
+        val haystack = listOfNotNull(e.path, e.node.typeName, value(e, revealed))
+        lengths.all { it == e.node.length } && words.all { word -> haystack.any { it.contains(word, ignoreCase = true) } }
+    }
+}

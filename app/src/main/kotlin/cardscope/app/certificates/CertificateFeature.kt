@@ -6,10 +6,15 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Typeface
 import android.net.Uri
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
@@ -30,6 +35,7 @@ import cardscope.cert.fixtureTemplate
 import cardscope.cert.hiddenExtensions
 import cardscope.cert.line
 import cardscope.cert.maskedReport
+import cardscope.cert.search
 import cardscope.nfc.TappedTag
 import java.io.ByteArrayOutputStream
 import kotlin.concurrent.thread
@@ -42,6 +48,7 @@ class CertificateFeature(private val host: Host) : Feature {
         data object Home : Screen
         class Tree(val certificate: Certificate) : Screen {
             var firstRow = 0
+            var query = ""
         }
         class Detail(val certificate: Certificate, val element: Element) : Screen
         class Plain(val title: String, val text: String) : Screen
@@ -165,23 +172,52 @@ class CertificateFeature(private val host: Host) : Feature {
     private fun treeView(screen: Screen.Tree): View {
         val certificate = screen.certificate
         val list = ListView(context)
-        val rows = certificate.elements
-        list.adapter = object : ArrayAdapter<Element>(context, 0, rows) {
+        val rows = ArrayList<Element>()
+        val count = text("").apply { textSize = 12f }
+        val adapter = object : ArrayAdapter<Element>(context, 0, rows) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-                val row = convertView as? TextView ?: text("").apply { textSize = 12f; setPadding(16, 12, 16, 12) }
+                val row = convertView as? TextView ?: text("").apply { textSize = 12f }
                 val e = rows[position]
                 val n = e.node
                 val value = if (e.children.isEmpty()) "\n= " + (certificate.value(e, revealed)?.take(80) ?: "•••") else ""
-                row.text = "${e.name}  ${n.typeName}\n@${n.offset}  hl=${n.headerLength}  l=${n.length}" +
-                    (if (e.encapsulated) "  (encapsulated)" else "") + value
-                row.setPadding(16 + e.depth * 28, 12, 16, 12)
+                // Among search results the parents are missing, so each row says where it is.
+                val found = screen.query.isNotBlank()
+                val place = if (found && '/' in e.path) "\nin " + e.path.substringBeforeLast('/') else ""
+                row.text = "${e.name}  ${n.typeName}\n${bytes(n.length)}  @${n.offset}  hl=${n.headerLength}" +
+                    (if (e.encapsulated) "  (encapsulated)" else "") + value + place
+                row.setPadding(16 + if (found) 0 else e.depth * 28, 12, 16, 12)
                 return row
             }
         }
+        fun filter() {
+            rows.clear()
+            rows.addAll(certificate.search(screen.query, revealed))
+            adapter.notifyDataSetChanged()
+            count.text = "${rows.size} of ${certificate.elements.size} fields"
+        }
+        list.adapter = adapter
+        filter()
         list.setSelection(screen.firstRow)
         list.setOnItemClickListener { _, _, position, _ ->
             screen.firstRow = list.firstVisiblePosition
             open(Screen.Detail(certificate, rows[position]))
+        }
+        val search = EditText(context).apply {
+            hint = "Search: name, value, \"3 bytes\""
+            setSingleLine()
+            // What is typed here may be a personal value: the keyboard must not learn it.
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            imeOptions = EditorInfo.IME_ACTION_SEARCH or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            setText(screen.query)
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: Editable) {
+                    screen.query = s.toString()
+                    filter()
+                    list.setSelection(0)
+                }
+            })
         }
         val bar = LinearLayout(context)
         bar.addView(revealButton { screen.firstRow = list.firstVisiblePosition })
@@ -192,6 +228,8 @@ class CertificateFeature(private val host: Host) : Feature {
         bar.addView(button("Export fixture template") { open(Screen.Template(certificate)) })
         return column().apply {
             addView(HorizontalScrollView(context).apply { addView(bar) })
+            addView(search)
+            addView(count)
             addView(list, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         }
     }
@@ -201,6 +239,7 @@ class CertificateFeature(private val host: Host) : Feature {
         val column = column()
         column.addView(revealButton {})
         column.addView(text("${e.path}\n\n${screen.certificate.line(e, revealed).trim()}"))
+        column.addView(text("${bytes(e.node.length)} of content, ${bytes(e.node.end - e.node.offset)} with the header."))
         screen.certificate.value(e, revealed)?.let { column.addView(text("Value: $it")) }
         column.addView(mono("Bytes (offset, then hex):\n" + screen.certificate.hex(e, revealed)))
         return ScrollView(context).apply { addView(column) }
@@ -245,6 +284,8 @@ class CertificateFeature(private val host: Host) : Feature {
         if (!revealed) host.setSecure(false)
         render()
     }
+
+    private fun bytes(n: Int) = if (n == 1) "1 byte" else "$n bytes"
 
     private fun chooseTwo() {
         val names = loaded.mapIndexed { i, l -> "${i + 1}. ${l.certificate.title} (${l.source})" }.toTypedArray()

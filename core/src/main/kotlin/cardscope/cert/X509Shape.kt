@@ -2,7 +2,7 @@ package cardscope.cert
 
 /**
  * Gives the elements of an X.509 certificate their names, and says which values are not personal:
- * OIDs, the version, the critical flags, the algorithm identifiers, the issuer's name and the key usage.
+ * OIDs, the version, the critical flags, the algorithm identifiers, the issuer's name, the key usage and the RSA public exponent.
  * Everything else is masked.
  */
 internal class X509Shape private constructor(private val der: ByteArray) {
@@ -118,7 +118,7 @@ internal class X509Shape private constructor(private val der: ByteArray) {
                         element(key, "RSAPublicKey", bp, bd, encapsulated = true) { kp, kd ->
                             listOf(
                                 element(key.children[0], "modulus", kp, kd, encapsulated = true),
-                                element(key.children[1], "publicExponent", kp, kd, encapsulated = true),
+                                element(key.children[1], "publicExponent", kp, kd, clear = true, encapsulated = true),
                             )
                         },
                     )

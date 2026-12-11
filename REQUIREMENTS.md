@@ -48,6 +48,8 @@ Taiwan citizen certificate (MOICA 自然人憑證), second generation.
   validity, subject, public key, extensions, signature.
 - V3. Show the raw bytes of a selected element.
 - V4. Unknown OIDs and extensions are shown as they are, never dropped.
+- V5. Search the fields by name, type, value or number of bytes. A masked value
+  is not searched until it is revealed. Each field shows its number of bytes.
 
 **Safety**
 
@@ -58,8 +60,8 @@ Taiwan citizen certificate (MOICA 自然人憑證), second generation.
 - S3. No internet permission.
 - S4. Nothing from a card is saved or logged unless I export it.
 - S5. Values are **masked by default**. Only structure and a short list of
-  non-personal values (algorithm identifiers, issuer name, key usage) show in
-  clear. Everything else, including subject, serial number, public key and
+  non-personal values (algorithm identifiers, issuer name, key usage, public
+  exponent) show in clear. Everything else, including subject, serial number, public key and
   signature, is revealed only by a deliberate action, and masked again when the
   app leaves the foreground.
 
